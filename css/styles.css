@@ -2001,3 +2001,154 @@ select:hover {
         padding: 6px 10px;
     }
 }
+
+/* =====================================================
+   CUMPLEAÑOS (index, js/cumpleanos.js)
+   =====================================================
+   A la vista va una tarjeta (el que cumple hoy, o el proximo) y abajo el
+   boton "Calendario extendido", que despliega la tabla con todos. */
+
+/* --- La tarjeta --- */
+.cumple-tarjeta {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 12px;
+}
+.cumple-tarjeta-escudos, .cumple-tarjeta-texto { position: relative; z-index: 1; }
+.cumple-tarjeta-escudos { display: flex; gap: 6px; flex: none; }
+.cumple-tarjeta .cumple-tarjeta-escudo { width: 3.4em; height: 3.4em; }
+.cumple-tarjeta-titulo { font-size: 1.35rem; font-weight: 800; }
+.cumple-tarjeta-nombre { margin-top: 2px; font-size: 0.92rem; color: #c9d1d9; }
+.cumple-tarjeta-pie { margin-top: 6px; font-size: 0.95rem; color: #e6edf3; }
+
+/* El dia del cumple: dorada, con brillo y papelitos */
+.cumple-tarjeta-hoy {
+    border: 1px solid rgba(210, 153, 34, 0.55);
+    background: linear-gradient(135deg, rgba(210, 153, 34, 0.20), rgba(219, 97, 162, 0.14));
+    box-shadow: 0 0 18px rgba(210, 153, 34, 0.18);
+}
+.cumple-tarjeta-hoy .cumple-tarjeta-titulo { color: #f2cc60; }
+
+/* Los demas dias: el proximo, en azul y sin tanto ruido */
+.cumple-tarjeta-proximo {
+    border: 1px solid rgba(56, 139, 253, 0.40);
+    background: rgba(56, 139, 253, 0.07);
+}
+.cumple-tarjeta-proximo .cumple-tarjeta-titulo { color: #79c0ff; font-size: 1.2rem; }
+.cumple-tarjeta-proximo .cumple-tarjeta-escudo { width: 3em; height: 3em; }
+.cumple-tarjeta-proximo .cumple-tarjeta-pie { color: #8b949e; }
+
+/* Papelitos: caen por detras del texto (sin animacion si el sistema pide
+   menos movimiento) */
+.cumple-confeti {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.cumple-confeti span {
+    position: absolute;
+    top: -14px;
+    width: 6px;
+    height: 10px;
+    border-radius: 2px;
+    opacity: 0.7;
+    animation: cumple-cae 3.5s linear infinite;
+}
+.cumple-confeti span:nth-child(5n+1) { background: #f2cc60; }
+.cumple-confeti span:nth-child(5n+2) { background: #f778ba; }
+.cumple-confeti span:nth-child(5n+3) { background: #58a6ff; }
+.cumple-confeti span:nth-child(5n+4) { background: #3fb950; }
+.cumple-confeti span:nth-child(5n)   { background: #ff7b72; }
+@keyframes cumple-cae {
+    to { transform: translateY(180px) rotate(540deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cumple-confeti { display: none; }
+}
+
+/* --- El boton "Calendario extendido" ---
+   Discreto (sin el verde de los botones del sitio) y centrado debajo de
+   la tarjeta. La flecha se da vuelta cuando la tabla esta abierta. */
+.btn-calendario {
+    display: block;
+    margin: 12px auto 0;
+    padding: 8px 18px;
+    background: transparent;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    color: #58a6ff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+.btn-calendario:hover {
+    background: rgba(56, 139, 253, 0.10);
+    border-color: #58a6ff;
+    transform: none;
+    box-shadow: none;
+}
+.btn-calendario-flecha {
+    display: inline-block;
+    margin-left: 4px;
+    transition: transform 0.2s;
+}
+.btn-calendario[aria-expanded="true"] .btn-calendario-flecha { transform: rotate(180deg); }
+#cumple-calendario { margin-top: 12px; }
+
+/* --- La tabla del calendario ---
+   Tres columnas: jugador (escudo, apodo y nombre completo), fecha y
+   cuanto falta. Va por id porque el media query de 480px pisa cualquier
+   regla de clase de .ranking-table (letra de 9.5px). */
+#cumpleanos-table { --escudo-tam: 1.9em; }
+#cumpleanos-table th, #cumpleanos-table td {
+    font-size: 1.05rem;
+    padding: 9px 10px;
+    white-space: nowrap;
+}
+.cumple-jugador {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+}
+.cumple-nombres {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    text-align: left;
+}
+.cumple-nombre-completo {
+    font-size: 0.78em;
+    color: #8b949e;
+}
+.cumple-faltan { color: #8b949e; }
+/* El de hoy en dorado, el proximo en azul */
+#cumpleanos-table tr.cumple-es-hoy td { background: rgba(210, 153, 34, 0.16); }
+#cumpleanos-table tr.cumple-es-hoy .cumple-faltan { color: #f2cc60; font-weight: 700; }
+#cumpleanos-table tr.cumple-proximo td { background: rgba(56, 139, 253, 0.08); }
+#cumpleanos-table tr.cumple-proximo .cumple-faltan { color: #79c0ff; font-weight: 700; }
+/* "5 de enero" en PC, "5 ene" en celular */
+.fecha-corta { display: none; }
+
+@media (max-width: 420px) {
+    .cumple-tarjeta { gap: 10px; padding: 14px 12px; }
+    .cumple-tarjeta .cumple-tarjeta-escudo { width: 2.8em; height: 2.8em; }
+    .cumple-tarjeta-titulo { font-size: 1.15rem; }
+    .cumple-tarjeta-proximo .cumple-tarjeta-titulo { font-size: 1.05rem; }
+
+    #cumpleanos-table { --escudo-tam: 1.7em; }
+    #cumpleanos-table th, #cumpleanos-table td {
+        font-size: 0.95rem;
+        padding: 8px 6px;
+    }
+    .fecha-larga { display: none; }
+    .fecha-corta { display: inline; }
+}
+/* A 320px la tabla se pasaba 4px: menos relleno a los costados */
+@media (max-width: 359px) {
+    #cumpleanos-table th, #cumpleanos-table td { padding: 8px 4px; }
+}

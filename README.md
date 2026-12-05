@@ -82,6 +82,7 @@ La API (`/api/*`) recibe el mismo `?deporte=` y escribe en los archivos de ese d
 - **Ranking Historico**: Puntos acumulados en mundiales (goles)
 - **Estadisticas Generales**: PJ, G, P, WR, GF, GC, DIF, PG de todos los partidos
 - **Historial de Campeones**: Lista de ganadores de cada torneo
+- **Cumpleaños**: a la vista va una sola tarjeta: el dia del cumple, la del cumpleañero (dorada, con papelitos y el saludo); los demas dias, la del proximo en cumplir y cuanto falta. El boton "Calendario extendido" despliega la tabla con todos, ordenada por el que viene (el de hoy en dorado, el proximo en azul). La lista vive en `js/cumpleanos.js`: para sumar a alguien se agrega ahi con el nombre como figura en el `.txt` (asi lleva su escudo), el nombre completo, el dia y el mes. "Hoy" es la fecha de Argentina. Sale igual en el tejo y en el metegol
 
 ### Simulador de Torneo (`simulador.html`)
 - Simula un torneo completo con resultados partido a partido
@@ -208,6 +209,7 @@ torneoTejoResistencia/
 │   └── playoffs.css              # Estilos Playoffs
 ├── js/
 │   ├── index.js                  # Logica de la pagina de inicio
+│   ├── cumpleanos.js             # Lista de cumpleaños y su seccion del inicio
 │   ├── menu.js                   # Menu de navegacion
 │   ├── playerSelection.js        # Componente de seleccion de jugadores
 │   ├── simulador.js              # Logica de simulacion de torneos

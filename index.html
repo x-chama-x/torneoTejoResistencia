@@ -116,6 +116,32 @@
                         </table>
                     </div>
                 </div>
+                <!-- Cumpleaños: lo arma js/cumpleanos.js. Lleva la clase de los
+                     bloques de campeones para ir debajo de ellos tambien en celular -->
+                <div class="campeones-block" id="cumpleanos-block">
+                    <h2 style="margin-top: 2rem;">Cumpleaños</h2>
+                    <!-- El que cumple hoy, o el proximo si hoy no cumple nadie -->
+                    <div id="cumple-tarjeta"></div>
+                    <button type="button" class="btn-calendario" id="btn-calendario-cumples" aria-expanded="false" aria-controls="cumple-calendario">
+                        Calendario extendido <span class="btn-calendario-flecha" aria-hidden="true">▾</span>
+                    </button>
+                    <div id="cumple-calendario" hidden>
+                        <div class="table-responsive">
+                            <table class="ranking-table" id="cumpleanos-table">
+                                <thead>
+                                    <tr>
+                                        <th>Jugador</th>
+                                        <th>Cumple</th>
+                                        <th>Faltan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Poblado por JS, ordenado por el que viene -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
             </div>
         </div>
@@ -157,6 +183,7 @@
     <script src="js/menu.js"></script>
     <script src="js/rankingCalculator.js"></script>
     <script src="js/escudos.js"></script>
+    <script src="js/cumpleanos.js"></script>
     <script src="js/nationsLeagueCalculator.js"></script>
     <script src="js/index.js"></script>
 </body>
