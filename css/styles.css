@@ -2098,7 +2098,10 @@ select:hover {
     transition: transform 0.2s;
 }
 .btn-calendario[aria-expanded="true"] .btn-calendario-flecha { transform: rotate(180deg); }
-#cumple-calendario { margin-top: 12px; }
+/* Entre el titulo y la tarjeta, la misma separacion que en los otros
+   bloques (la que le da .table-responsive a las tablas: 1rem). La tabla
+   del calendario ya la trae por ser .table-responsive. */
+#cumple-tarjeta { margin-top: 1rem; }
 
 /* --- La tabla del calendario ---
    Tres columnas: jugador (escudo, apodo y nombre completo), fecha y
