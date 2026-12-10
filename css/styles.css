@@ -2155,3 +2155,12 @@ select:hover {
 @media (max-width: 359px) {
     #cumpleanos-table th, #cumpleanos-table td { padding: 8px 4px; }
 }
+
+/* En celular la home es una sola columna con su propio orden (ver "Orden
+   mobile" en el media query de 900px): los cumpleaños van al final de
+   todo, despues de las Estadisticas Generales (order 4). Sin esto quedaban
+   con los campeones (order 2), justo abajo de la Nations League. Va por id
+   para ganarle a .campeones-block. */
+@media (max-width: 900px) {
+    #cumpleanos-block { order: 5; }
+}
