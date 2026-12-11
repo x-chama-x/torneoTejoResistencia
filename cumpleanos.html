@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-dtexto="Cumpleaños - {nombreLargo}">Cumpleaños - Tejo Hockey</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1><img src="img/favicon.png" alt="logo" style="width: 1em; height: 1em; vertical-align: middle; margin-right: 5px;"> Cumpleaños</h1>
+        <p class="page-subtitle">Los cumples de la Resistencia, ordenados por el que viene</p>
+
+        <!-- Calendario extendido: se llega desde el boton de la seccion
+             Cumpleaños del inicio. Lo arma js/cumpleanos.js -->
+        <div class="cumple-pagina">
+            <!-- El que cumple hoy, o el proximo si hoy no cumple nadie -->
+            <div id="cumple-tarjeta"></div>
+            <div class="table-responsive">
+                <table class="ranking-table" id="cumpleanos-table">
+                    <thead>
+                        <tr>
+                            <th>Jugador</th>
+                            <th>Cumple</th>
+                            <th>Faltan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Poblado por JS, ordenado por el que viene -->
+                    </tbody>
+                </table>
+            </div>
+            <a class="btn-calendario link-cumple" href="index.html">← Volver al inicio</a>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script src="js/deportes.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/escudos.js"></script>
+    <script src="js/cumpleanos.js"></script>
+</body>
+</html>
