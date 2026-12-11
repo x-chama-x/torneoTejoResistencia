@@ -20,12 +20,16 @@ document.addEventListener('DOMContentLoaded', () => {
         .join('\n        ');
 
     // Si la página actual no existe en el otro deporte (ej. Air Hockey),
-    // el cambio de deporte lleva al inicio.
+    // el cambio de deporte lleva al inicio. Las que no están en el menú
+    // pero existen en todos los deportes (los cumpleaños, que se abren
+    // desde el inicio) se quedan en la misma página.
+    const sinMenu = ['cumpleanos.html'];
     const actual = window.location.pathname.split('/').pop() || 'index.html';
     const cambios = Object.values(DEPORTES)
         .filter(d => d.id !== DEPORTE.id)
         .map(d => {
-            const existe = paginas.some(([href, , , solo]) => href === actual && (!solo || solo.includes(d.id)));
+            const existe = sinMenu.includes(actual) ||
+                paginas.some(([href, , , solo]) => href === actual && (!solo || solo.includes(d.id)));
             const destino = urlDeporte(existe ? actual + window.location.hash : 'index.html', d.id);
             return `<a href="${destino}" class="cambiar-deporte" title="Ir a ${d.nombre}">⇄ Ir a ${d.nombre}</a>`;
         })

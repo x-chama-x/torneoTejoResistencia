@@ -30,6 +30,7 @@ La aplicacion utiliza un sistema de probabilidades basado en una **funcion sigmo
 | `simulador.html` | **Simulador de Torneo** - Simula torneos completos con resultados detallados, y Monte Carlo con miles de simulaciones |
 | `partido.html` | **Simulador 1vs1** - Enfrentamientos directos con historial |
 | `torneos.html` | **Torneos** - Historial de todos los torneos, con selector. Se arma solo leyendo `enfrentamientos_directos.txt` |
+| `cumpleanos.html` | **Cumpleaños** - El calendario extendido: los cumples de todos, ordenados por el que viene. Se entra desde el boton de la seccion Cumpleaños del inicio (no esta en el menu) |
 | `app/index.html` | **Tejo - Cargar Partidos** - Crear torneos, sortear grupos y semis, y cargar los partidos uno por uno; tambien el modo jornada de la Nations League |
 
 > **Borradas**: `torneo.html` (Creador de Torneo) y `playoffs.html`, en noviembre de 2026. El Creador sorteaba grupos y guardaba el torneo, que es exactamente lo que hace hoy la app (`app/torneo.js`, con `sortearYGuardar` y `sortearYGuardarSemis`) y encima cargando los partidos. Playoffs armaba un bracket de 4 jugadores cualesquiera para ver probabilidades; el bracket con probabilidades quedo en `torneos.html`, pero solo para torneos reales. Se fueron tambien `js/torneo.js` y `js/playoffs.js`.
@@ -82,7 +83,7 @@ La API (`/api/*`) recibe el mismo `?deporte=` y escribe en los archivos de ese d
 - **Ranking Historico**: Puntos acumulados en mundiales (goles)
 - **Estadisticas Generales**: PJ, G, P, WR, GF, GC, DIF, PG de todos los partidos
 - **Historial de Campeones**: Lista de ganadores de cada torneo
-- **Cumpleaños**: a la vista va una sola tarjeta: el dia del cumple, la del cumpleañero (dorada, con papelitos y el saludo); los demas dias, la del proximo en cumplir y cuanto falta. El boton "Calendario extendido" despliega la tabla con todos, ordenada por el que viene (el de hoy en dorado, el proximo en azul). La lista vive en `js/cumpleanos.js`: para sumar a alguien se agrega ahi con el nombre como figura en el `.txt` (asi lleva su escudo), el nombre completo, el dia y el mes. "Hoy" es la fecha de Argentina. Sale igual en el tejo y en el metegol
+- **Cumpleaños**: a la vista va una sola tarjeta: el dia del cumple, la del cumpleañero (dorada, con papelitos y el saludo); los demas dias, la del proximo en cumplir y cuanto falta. El boton "Calendario extendido" lleva a `cumpleanos.html`, con la misma tarjeta y la tabla con todos, ordenada por el que viene (el de hoy en dorado, el proximo en azul). En celular la seccion va al final de todo. La lista vive en `js/cumpleanos.js`: para sumar a alguien se agrega ahi con el nombre como figura en el `.txt` (asi lleva su escudo), el nombre completo, el dia y el mes. "Hoy" es la fecha de Argentina. Sale igual en el tejo y en el metegol
 
 ### Simulador de Torneo (`simulador.html`)
 - Simula un torneo completo con resultados partido a partido
@@ -180,6 +181,7 @@ torneoTejoResistencia/
 ├── simulador.html                # Simulador de torneo individual
 ├── partido.html                  # Simulador de partido 1vs1
 ├── torneos.html                  # Historial de todos los torneos (selector, se arma solo)
+├── cumpleanos.html               # Calendario extendido de cumpleaños (se entra desde el inicio)
 ├── torneo1.html                  # Redireccion a torneos.html (link viejo)
 ├── torneo2.html                  # Redireccion a torneos.html (link viejo)
 ├── torneo3.html                  # Redireccion a torneos.html (link viejo)
@@ -209,7 +211,7 @@ torneoTejoResistencia/
 │   └── playoffs.css              # Estilos Playoffs
 ├── js/
 │   ├── index.js                  # Logica de la pagina de inicio
-│   ├── cumpleanos.js             # Lista de cumpleaños y su seccion del inicio
+│   ├── cumpleanos.js             # Lista de cumpleaños: la seccion del inicio y cumpleanos.html
 │   ├── menu.js                   # Menu de navegacion
 │   ├── playerSelection.js        # Componente de seleccion de jugadores
 │   ├── simulador.js              # Logica de simulacion de torneos

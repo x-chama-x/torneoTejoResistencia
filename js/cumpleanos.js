@@ -1,12 +1,14 @@
 // =====================================================
 // CUMPLEAÑOS (sección del inicio)
 // =====================================================
-// Los cumpleaños del grupo, abajo del Historial de ganadores de la Nations
-// League. A la vista va una sola tarjeta:
-//   - el día del cumple, la del cumpleañero, con papelitos y el saludo;
-//   - los demás días, la del próximo en cumplir y cuánto falta.
-// Abajo, el botón "Calendario extendido" despliega la tabla con todos,
-// ordenada por el que viene (el de hoy en dorado, el próximo en azul).
+// Los cumpleaños del grupo. Este archivo arma dos lugares:
+//   - el inicio (index.html), abajo del Historial de ganadores de la
+//     Nations League: una sola tarjeta, y abajo el botón "Calendario
+//     extendido", que lleva a la página de los cumpleaños;
+//   - esa página (cumpleanos.html): la misma tarjeta y la tabla con todos,
+//     ordenada por el que viene (el de hoy en dorado, el próximo en azul).
+// La tarjeta: el día del cumple, la del cumpleañero, con papelitos y el
+// saludo; los demás días, la del próximo en cumplir y cuánto falta.
 //
 // Para sumar a alguien: agregarlo a CUMPLEANOS con el nombre como figura
 // en enfrentamientos_directos.txt (así lleva su escudo), el nombre
@@ -127,9 +129,10 @@
             </tr>`;
     }
 
+    // Cada página arma lo que tenga: la tarjeta (inicio y página de los
+    // cumpleaños), la tabla (solo la página) y los links entre las dos.
     function renderCumpleanos() {
-        const tbody = document.querySelector('#cumpleanos-table tbody');
-        if (!tbody || typeof escudoImg !== 'function') return;
+        if (typeof escudoImg !== 'function') return;
 
         const hoy = hoyEnArgentina();
         const ordenados = CUMPLEANOS
@@ -148,16 +151,15 @@
                 : (proximos.length ? tarjeta(proximos, false) : '');
         }
 
-        tbody.innerHTML = ordenados.map(c => filaDeLaTabla(c, diasProximo)).join('');
+        const tbody = document.querySelector('#cumpleanos-table tbody');
+        if (tbody) tbody.innerHTML = ordenados.map(c => filaDeLaTabla(c, diasProximo)).join('');
 
-        // "Calendario extendido": muestra y esconde la tabla
-        const boton = document.getElementById('btn-calendario-cumples');
-        const calendario = document.getElementById('cumple-calendario');
-        if (boton && calendario) {
-            boton.addEventListener('click', () => {
-                const abrir = calendario.hidden;
-                calendario.hidden = !abrir;
-                boton.setAttribute('aria-expanded', String(abrir));
+        // "Calendario extendido" (en el inicio) y "Volver al inicio" (en la
+        // página): que arrastren el ?deporte=, así desde el metegol no se
+        // vuelve al tejo sin querer
+        if (typeof urlDeporte === 'function') {
+            document.querySelectorAll('a.link-cumple').forEach(a => {
+                a.href = urlDeporte(a.getAttribute('href'));
             });
         }
     }
