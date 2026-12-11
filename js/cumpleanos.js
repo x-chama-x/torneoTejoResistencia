@@ -5,8 +5,8 @@
 //   - el inicio (index.html), abajo del Historial de ganadores de la
 //     Nations League: una sola tarjeta, y abajo el botón "Calendario
 //     extendido", que lleva a la página de los cumpleaños;
-//   - esa página (cumpleanos.html): la misma tarjeta y la tabla con todos,
-//     ordenada por el que viene (el de hoy en dorado, el próximo en azul).
+//   - esa página (cumpleanos.html): solo la tabla con todos, ordenada por
+//     el que viene (el de hoy en dorado, el próximo en azul).
 // La tarjeta: el día del cumple, la del cumpleañero, con papelitos y el
 // saludo; los demás días, la del próximo en cumplir y cuánto falta.
 //
@@ -129,8 +129,8 @@
             </tr>`;
     }
 
-    // Cada página arma lo que tenga: la tarjeta (inicio y página de los
-    // cumpleaños), la tabla (solo la página) y los links entre las dos.
+    // Cada página arma lo que tenga: la tarjeta (el inicio), la tabla (la
+    // página de los cumpleaños) y los links entre las dos.
     function renderCumpleanos() {
         if (typeof escudoImg !== 'function') return;
 

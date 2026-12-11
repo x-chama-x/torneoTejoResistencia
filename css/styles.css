@@ -2006,8 +2006,8 @@ select:hover {
    CUMPLEAÑOS (index, js/cumpleanos.js)
    =====================================================
    En el inicio va una tarjeta (el que cumple hoy, o el proximo) y abajo
-   el boton "Calendario extendido", que lleva a cumpleanos.html: la misma
-   tarjeta y la tabla con todos. */
+   el boton "Calendario extendido", que lleva a cumpleanos.html: solo la
+   tabla con todos. */
 
 /* --- La tarjeta --- */
 .cumple-tarjeta {
@@ -2099,14 +2099,12 @@ select:hover {
 #cumple-tarjeta { margin-top: 1rem; }
 
 /* --- La pagina cumpleanos.html ---
-   Tarjeta, tabla y "Volver al inicio", en una columna angosta y centrada:
-   a lo ancho de toda la pagina las tres columnas quedaban muy separadas.
-   Ahi la tarjeta va pegada al subtitulo, que ya trae su margen. */
+   La tabla y "Volver al inicio", en una columna angosta y centrada: a lo
+   ancho de toda la pagina las tres columnas quedaban muy separadas. */
 .cumple-pagina {
     max-width: 640px;
     margin: 0 auto;
 }
-.cumple-pagina #cumple-tarjeta { margin-top: 0; }
 .cumple-pagina .btn-calendario { margin-top: 20px; }
 
 /* --- La tabla del calendario (cumpleanos.html) ---
