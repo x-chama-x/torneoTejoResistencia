@@ -30,7 +30,7 @@
         { jugador: 'Lucas',  nombre: 'Lucas Castagna',       dia: 11, mes: 4 },
         { jugador: 'Facu',   nombre: 'Facundo Morzella',     dia: 21, mes: 7 },
         { jugador: 'Hector', nombre: 'Hector Colombo',       dia: 24, mes: 8 },
-        { jugador: 'Mateo',  nombre: 'Mateo Maydanski',      dia: 2,  mes: 10 },
+        { jugador: 'Mateo',  nombre: 'Mateo Maydanski',      dia: 5,  mes: 10 },
         { jugador: 'Santi',  nombre: 'Santiago Beraja',      dia: 1,  mes: 11 }
     ];
 
