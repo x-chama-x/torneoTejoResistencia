@@ -66,6 +66,29 @@
 .prob-bloque.compacta .prob-badges { margin-top: 4px; }
 .prob-bloque.compacta .sf-prob-badge { font-size: 0.72rem; padding: 1px 6px; }
 
+/* En una tabla angosta la barra no puede pedir sus 150px: con el aire de
+   la celda eran 170, y sumados a Local y Visitante la tabla de Resultados
+   scrolleaba. Pasaba en celular (en un Redmi Note 13 Pro, de 393px, se
+   pasaba 29px; a 320, 48px) y tambien en PC entre 1200 y 1300px, donde
+   los Resultados de la Nations van en una columna angosta. Ahi la barra
+   ocupa lo que le deje la tabla (como minimo, lo que miden los dos
+   porcentajes) y la celda pierde aire a los costados (--pad-prob, ver
+   filaProbabilidad en js/pendientes.js y tablaDeJornada en
+   js/nations_league.js).
+   Se mide contra la tabla y no contra la pantalla: la .table-responsive
+   es un contenedor (container-type en css/styles.css). */
+@container (max-width: 420px) {
+    .prob-bloque.compacta { min-width: 0; }
+    .prob-bloque.compacta .sf-prob-badge { min-width: 0; padding: 1px 5px; }
+    .fila-pendiente { --pad-prob: 4px; }
+}
+/* Y en las mas angostas de todas (pantallas de 300px o menos, que no son
+   celulares comunes pero pasan achicando la ventana) los porcentajes van
+   un poco mas chicos, que es lo unico que le queda a la barra. */
+@container (max-width: 300px) {
+    .prob-bloque.compacta .sf-prob-badge { font-size: 0.64rem; padding: 1px 3px; }
+}
+
 .prob-sin-datos {
     font-size: 0.78rem;
     color: #8b949e;

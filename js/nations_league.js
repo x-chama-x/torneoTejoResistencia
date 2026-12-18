@@ -334,7 +334,7 @@ function renderResultados(partidos, abiertas = []) {
         const porJugar = (j.pendientes || []).map(c => `
             <tr class="fila-pendiente fila-resultado">
                 <td style="text-align: center;">${conEscudo(escaparNL(c.j1), { derecha: true })}</td>
-                <td style="text-align: center; padding: 8px 10px;">
+                <td style="text-align: center; padding: 8px var(--pad-prob, 10px);">
                     ${typeof barraProbabilidad === 'function'
                         ? barraProbabilidad(c.j1, c.j2, true)
                         : '<span style="color:#8b949e;">por jugar</span>'}
