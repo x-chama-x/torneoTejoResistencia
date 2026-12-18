@@ -159,7 +159,7 @@ function filaProbabilidad(cruce) {
     return `
         <tr class="fila-pendiente fila-resultado">
             <td style="text-align: center;">${conEscudo(escaparTexto(cruce.j1), { derecha: true })}</td>
-            <td style="text-align: center; padding: 8px 10px;">${barraProbabilidad(cruce.j1, cruce.j2, true)}</td>
+            <td style="text-align: center; padding: 8px var(--pad-prob, 10px);">${barraProbabilidad(cruce.j1, cruce.j2, true)}</td>
             <td style="text-align: center;">${conEscudo(escaparTexto(cruce.j2))}</td>
         </tr>`;
 }
