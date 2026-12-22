@@ -104,9 +104,15 @@
             font-weight: 700;
             cursor: pointer;
         }
-        /* Pasar al otro deporte (tejo <-> metegol) */
-        header .cambiar-deporte {
+        /* Pasar a otro deporte: un link por cada uno, apilados */
+        header .cambiar-deportes {
             margin-left: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        header .cambiar-deporte {
+            text-align: center;
             font-size: 0.8rem;
             color: var(--text-dim);
             text-decoration: none;
@@ -462,6 +468,76 @@
             line-height: 1.5;
         }
         .footer-nota a { color: var(--text-dim); }
+
+        /* =====================================================
+           BOWLING (app/bowling.js)
+           ===================================================== */
+        /* Tiene su propia pantalla: no usa los modos ni los formularios */
+        body[data-deporte="bowling"] > .modo-switch,
+        body[data-deporte="bowling"] > #formulario,
+        body[data-deporte="bowling"] > #accion-directo { display: none; }
+
+        /* Tablero: tocar a uno lo pasa a cargar */
+        .bw-jugadores { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .bw-jugador {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            min-width: 0;
+        }
+        .bw-jugador .nombre { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .bw-jugador .van { color: var(--text-dim); font-size: 0.72rem; font-weight: 600; }
+        .bw-jugador.actual { border-color: var(--accent); background: #12263f; }
+        .bw-jugador.listo .van { color: var(--green); }
+
+        .bw-titulo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+        .bw-titulo strong { font-size: 1.15rem; }
+        .bw-titulo span { color: var(--text-dim); font-size: 0.85rem; }
+
+        .bw-cuadros { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-bottom: 12px; }
+        .bw-cuadro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px 0;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-family: inherit;
+            font-variant-numeric: tabular-nums;
+            cursor: pointer;
+            min-width: 0;
+        }
+        .bw-cuadro .tiros { font-weight: 800; font-size: 0.78rem; min-height: 1.3em; white-space: nowrap; }
+        .bw-cuadro .suma { color: var(--text-dim); font-size: 0.68rem; min-height: 1.3em; }
+        .bw-cuadro.actual { border-color: var(--accent); background: #12263f; }
+
+        .bw-teclas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+        .bw-tecla {
+            height: 52px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .bw-tecla:active { transform: scale(0.95); }
+        .bw-tecla:disabled { opacity: 0.2; pointer-events: none; }
+        .bw-tecla.todos { grid-column: 1 / -1; height: 58px; background: var(--green); border-color: var(--green); color: #0d1117; font-size: 1.1rem; }
     </style>
 </head>
 <body>
@@ -471,7 +547,7 @@
             Cargar Partidos
             <span class="sub" id="subtitulo">Amistosos · Tejo Nations League</span>
         </h1>
-        <a id="cambiar-deporte" class="cambiar-deporte" href="./?deporte=metegol">⇄ Metegol</a>
+        <div id="cambiar-deporte" class="cambiar-deportes"><!-- Un link por cada otro deporte (app.js) --></div>
     </header>
 
     <div class="modo-switch">
@@ -604,6 +680,9 @@
 
     <div id="seccion-torneo" style="display: none;"></div>
 
+    <!-- Bowling: toda su pantalla la arma bowling.js -->
+    <div id="seccion-bowling"></div>
+
     <p class="footer-nota">
         Cada partido se commitea directo a <strong>master</strong> en GitHub.<br>
         El sitio se actualiza solo cuando Vercel redeploya.
@@ -617,8 +696,10 @@
     <script src="../js/rankingCalculator.js"></script>
     <script src="../js/historial_torneos.js"></script>
     <script src="../lib/torneo-formatos.js"></script>
+    <script src="../lib/bowling.js"></script>
     <script src="app.js"></script>
     <script src="torneo.js"></script>
     <script src="jornada.js"></script>
+    <script src="bowling.js"></script>
 </body>
 </html>

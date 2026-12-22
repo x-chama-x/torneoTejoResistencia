@@ -111,6 +111,71 @@
         </div>
         <!-- =================== FIN METEGOL =================== -->
 
+        <!-- ===================== BOWLING ===================== -->
+        <div data-solo="bowling" style="display: none;">
+        <div class="panel" id="bowling-reglas-panel">
+            <h2>Cómo es un torneo de Bowling</h2>
+            <br>
+            <div class="format-section" style="margin-bottom: 1rem;">
+                <h3>Una línea y gana el puntaje más alto</h3>
+                <ul>
+                    <li><strong>Cada salida es un torneo.</strong> No hay liga, amistosos, grupos ni playoffs, y tampoco partidos de a dos.</li>
+                    <li><strong>Una sola línea</strong> (un juego completo de 10 cuadros) por jugador, hasta 8 jugadores. Si se usan dos pistas sigue siendo un solo torneo.</li>
+                    <li><strong>Gana el puntaje más alto.</strong> Si hay empate en el primer puesto, todos los empatados son campeones de esa edición: no hay desempate.</li>
+                    <li><strong>Los empatados comparten el puesto</strong> y el siguiente saltea: con dos campeones los puestos son 1°, 1° y 3°, y no hay subcampeón.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="panel" id="bowling-puntaje-panel" style="margin-top: 1.5rem;">
+            <h2>Cómo se cuenta el puntaje</h2>
+            <br>
+            <div class="format-section" style="margin-bottom: 1rem;">
+                <h3>En criollo</h3>
+                <p style="color: #c9d1d9; margin: 0.5rem 0; line-height: 1.5;">En cada cuadro tenés dos tiros para voltear los 10 pinos. Si los volteás todos, además de los 10 te llevás un premio: lo que hagas en los tiros que siguen.</p>
+                <ul>
+                    <li><strong>Strike (X):</strong> los 10 en el primer tiro. Vale 10 más los <strong>dos</strong> tiros siguientes.</li>
+                    <li><strong>Spare (/):</strong> los 10 entre los dos tiros. Vale 10 más el tiro siguiente.</li>
+                    <li><strong>Cuadro abierto:</strong> quedaron pinos parados. Vale los pinos volteados. Un guion (-) es un tiro sin pinos.</li>
+                    <li><strong>Último cuadro:</strong> con strike o spare hay tiros extra, hasta tres en total.</li>
+                    <li><strong>Máximo:</strong> 300 puntos, con 12 strikes seguidos.</li>
+                </ul>
+            </div>
+            <div class="format-section" style="margin-bottom: 1rem;">
+                <h3>Un ejemplo</h3>
+                <p style="color: #c9d1d9; margin: 0.5rem 0; line-height: 1.5;"><code>X 7/ 72 9- X 8/ 63 -9 X 9/8</code> da <strong>147</strong>. El primer cuadro vale 20 (el strike más el 7 y el 3 que siguen), el segundo 17 (el spare más el 7 que sigue) y el tercero 9: van 46.</p>
+            </div>
+        </div>
+
+        <div class="panel" id="bowling-ranking-panel" style="margin-top: 1.5rem;">
+            <h2>Ranking FIFA y estadísticas</h2>
+            <br>
+            <div class="format-section" style="margin-bottom: 1rem;">
+                <h3>Ranking por promedio ajustado (PROM*)</h3>
+                <p style="color: #c9d1d9; margin: 0.5rem 0; line-height: 1.5;">El ranking del tejo y del metegol le saca puntos a uno para dárselos al otro. Acá no hay rivales de a dos, así que se ordena por promedio de puntaje, con un ajuste:</p>
+                <ul>
+                    <li><code>PROM* = (4 × promedio del grupo + tus puntos) / (4 + tus líneas)</code></li>
+                    <li>Es como si todos arrancaran con 4 líneas "fantasma" iguales al promedio del grupo. Así, el que vino una sola vez y la rompió no queda primero para siempre. Cuanto más jugás, más pesa tu promedio real.</li>
+                    <li>Es la misma idea que el promedio ajustado de la Nations League.</li>
+                </ul>
+            </div>
+            <div class="format-section" style="margin-bottom: 1rem;">
+                <h3>Qué mide cada estadística</h3>
+                <ul>
+                    <li><strong>% X:</strong> de todos tus cuadros, cuántos fueron strike.</li>
+                    <li><strong>% /:</strong> de los cuadros que no fueron strike, cuántos cerraste con spare.</li>
+                    <li><strong>Abiertos:</strong> cuadros por línea sin strike ni spare.</li>
+                    <li><strong>Racha:</strong> más strikes seguidos en una misma línea. Es la única que cuenta los tiros extra del último cuadro.</li>
+                </ul>
+            </div>
+            <div class="format-section" style="margin-bottom: 1rem;">
+                <h3>El simulador</h3>
+                <p style="color: #c9d1d9; margin: 0.5rem 0; line-height: 1.5;">Juega la línea tiro por tiro con las chances de cada uno, sacadas de sus líneas cargadas. Con pocas líneas también tira hacia el promedio del grupo, así que al principio todos salen parecidos.</p>
+            </div>
+        </div>
+        </div>
+        <!-- =================== FIN BOWLING =================== -->
+
         <!-- ======================= TEJO ======================= -->
         <div data-solo="tejo">
 

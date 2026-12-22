@@ -30,6 +30,7 @@ La aplicacion utiliza un sistema de probabilidades basado en una **funcion sigmo
 | `simulador.html` | **Simulador de Torneo** - Simula torneos completos con resultados detallados, y Monte Carlo con miles de simulaciones |
 | `partido.html` | **Simulador 1vs1** - Enfrentamientos directos con historial |
 | `torneos.html` | **Torneos** - Historial de todos los torneos, con selector. Se arma solo leyendo `enfrentamientos_directos.txt` |
+| `estadisticas.html` | **Estadísticas** - Solo del bowling (`?deporte=bowling`): puntajes, strikes, spares y rachas de cada uno |
 | `cumpleanos.html` | **Cumpleaños** - El calendario extendido: los cumples de todos, ordenados por el que viene. Se entra desde el boton de la seccion Cumpleaños del inicio (no esta en el menu) |
 | `app/index.html` | **Tejo - Cargar Partidos** - Crear torneos, sortear grupos y semis, y cargar los partidos uno por uno; tambien el modo jornada de la Nations League |
 
@@ -37,7 +38,7 @@ La aplicacion utiliza un sistema de probabilidades basado en una **funcion sigmo
 
 ---
 
-## Varios deportes: Tejo y Metegol
+## Varios deportes: Tejo, Metegol y Bowling
 
 El mismo sitio sirve para mas de un deporte, con las mismas paginas, los mismos jugadores y los mismos escudos. Cual se muestra lo decide el parametro `?deporte=` de la URL:
 
@@ -46,11 +47,14 @@ El mismo sitio sirve para mas de un deporte, con las mismas paginas, los mismos 
 | `index.html` (sin parametro) | Tejo, como siempre: los links viejos siguen andando |
 | `index.html?deporte=metegol` | Metegol |
 | `app/?deporte=metegol` | App de carga para el Metegol |
+| `index.html?deporte=bowling` | Bowling (ver "Bowling" mas abajo) |
+| `app/?deporte=bowling` | App de carga para el Bowling |
 
-El menu arrastra el parametro al navegar y abajo de todo tiene un link para pasar al otro deporte (en la app, arriba a la derecha). Air Hockey y Saber Mas son solo del tejo.
+El menu arrastra el parametro al navegar y abajo de todo tiene un link por cada uno de los otros deportes (en la app, arriba a la derecha). Air Hockey y Saber Mas son solo del tejo.
 
 **Todo lo que cambia entre deportes esta en `js/deportes.js`**, una configuracion por deporte:
 
+- `tipo`: `duelo` (partidos de a dos: tejo y metegol) o `lineas` (cada uno hace su puntaje: bowling). Los scripts de los duelos no corren en un deporte de `lineas`, y cada endpoint acepta un solo tipo.
 - `archivoPartidos`, `carpetaTorneos`, `archivoJornadas`: donde viven sus datos. El tejo sigue en `enfrentamientos_directos.txt`, `torneos/` y `jornadas/`; el metegol en `metegol/partidos.txt`, `metegol/torneos/` y `metegol/jornadas/`. El archivo de partidos tiene el mismo formato en los dos.
 - `golesParaGanar` (7 en el tejo, 5 en el metegol): la app arma el marcador con eso (el ganador siempre hace esa cantidad), el simulador escala los resultados y Partido 1vs1 arma la etiqueta de los "peleados".
 - `diferenciaPaliza`: desde cuantos goles de diferencia un partido es una "paliza".
@@ -73,6 +77,48 @@ La API (`/api/*`) recibe el mismo `?deporte=` y escribe en los archivos de ese d
 - **Ranking FIFA**: en un empate, el favorito le pasa al otro `base × min(0.5, D/200)` puntos (entre parejos no cambia nada, como en el ELO).
 - **Simulador**: juega los partidos del metegol por tiempo, con marcadores libres (la cantidad de goles sale del promedio del historial, arrancando de 3 por jugador) y gol de oro en playoffs. Los de fase regular pueden terminar empatados, con una chance que sale de la proporcion de empates del historial (con 20% de arranque) y que es mayor cuanto mas parejo es el cruce (`probabilidadEmpate` en `js/probabilidades.js`). Los de playoffs siempre tienen ganador.
 - El Saber Mas tiene su version del metegol (reglas, formatos con costos a $3.000 el partido de 10 minutos, Nations League y ranking).
+
+---
+
+## Bowling (`?deporte=bowling`)
+
+Cada salida es **un torneo de una sola linea** (10 cuadros) que juegan todos, hasta 8 jugadores (`maxJugadores`, en los dos `deportes.js`). No hay partidos de a dos, fases, liga ni amistosos. Gana el puntaje mas alto y, si hay empate en el primer puesto, **todos los empatados son campeones**. Los empatados comparten puesto y el que sigue saltea (1°, 1°, 3°): con dos campeones no hay subcampeon.
+
+### Los datos: `bowling/lineas.txt`
+
+Un renglon por jugador y por torneo, con los cuadros escritos como en la pantalla del bowling (`X` strike, `/` spare, `-` cero pinos):
+
+```
+torneo,fecha,jugador,cuadros
+Primer torneo de bowling,10/1/2027,Chama,X 7/ 72 9- X 8/ 63 -9 X 9/8
+```
+
+El puntaje **no se guarda**: se calcula (ese da 147). El torneo es el nombre, no la pista, asi que con dos pistas sigue siendo uno solo. Solo se guardan lineas completas: al que se va antes de terminar se lo quita del torneo.
+
+### Donde vive cada cosa
+
+| Archivo | Que hace |
+|---|---|
+| `lib/bowling.js` | Todas las cuentas: validar una linea, puntaje, tablas, ranking, estadisticas y simulador. Es **un solo archivo** para el sitio, la app y la API: un script comun que deja todo en `globalThis.Bowling` |
+| `js/bowling.js` | Las paginas: Inicio, Torneos, Estadisticas y Simulador |
+| `app/bowling.js` | La pantalla de carga de la app |
+| `api/bowling.js` | Guarda, corrige y borra torneos |
+
+`index.html`, `torneos.html` y `simulador.html` son las mismas de siempre, con un contenedor del bowling (`data-solo="bowling"`) al lado de lo de los duelos (`data-solo="tejo metegol"`). Partido 1vs1, Nations League y Copa de Campeones no estan en el menu del bowling, y si se abren a mano mandan al inicio.
+
+### Ranking y simulador
+
+- **Ranking FIFA**: por promedio ajustado, la misma idea que el PG\* de la Nations League: `PROM* = (4 × promedio del grupo + sus puntos) / (4 + sus lineas)`.
+- **Simulador**: juega cada linea tiro por tiro con las chances de cada uno, sacadas de sus tiros reales y mezcladas con las del grupo (4 lineas fantasma). No usa la sigmoide ni el ajuste por campeon. Con pocos torneos todos salen parecidos.
+- Strikes, spares y abiertos se cuentan **por cuadro** (suman 10 por linea). Los tiros extra del ultimo cuadro solo cuentan para la racha de strikes.
+
+### La carga desde la app
+
+Un strike es un toque y cualquier otro cuadro son dos; la app pasa sola al que sigue y apaga los botones imposibles. Se puede cargar **por turno** (mientras juegan) o **por jugador** (copiando la pantalla al final). Tocar un cuadro cargado lo vacia para corregirlo.
+
+Cada toque queda guardado en el celular y **el torneo se sube entero en un solo commit** cuando no falta ningun cuadro. No se commitea cuadro por cuadro porque serian 80 commits, cada commit hace publicar de nuevo a Vercel y el plan Hobby permite 100 por dia.
+
+Con dos pistas, dos celulares pueden cargar cada uno a los suyos: se crea el torneo con **el mismo nombre y la misma fecha** en los dos y la API junta las lineas. Si alguien cambio una linea en el medio, devuelve 409 y no toca nada.
 
 ---
 
@@ -181,6 +227,7 @@ torneoTejoResistencia/
 ├── simulador.html                # Simulador de torneo individual
 ├── partido.html                  # Simulador de partido 1vs1
 ├── torneos.html                  # Historial de todos los torneos (selector, se arma solo)
+├── estadisticas.html             # Estadisticas del bowling
 ├── cumpleanos.html               # Calendario extendido de cumpleaños (se entra desde el inicio)
 ├── torneo1.html                  # Redireccion a torneos.html (link viejo)
 ├── torneo2.html                  # Redireccion a torneos.html (link viejo)
@@ -191,16 +238,21 @@ torneoTejoResistencia/
 ├── api/
 │   ├── visitas.js                # API serverless: contador de visitas del menu (IPs distintas del mes, Redis)
 │   ├── cargar-partido.js         # API serverless: agrega un partido al .txt (commit a GitHub)
+│   ├── bowling.js                # API serverless: torneos de bowling
 │   ├── partidos.js               # API serverless: lista, edita y borra partidos
 │   └── torneo-estado.js          # API serverless: guarda y lee el sorteo de un torneo
 ├── lib/
+│   ├── bowling.js                # Cuentas del bowling (sitio, app y API)
 │   ├── github.js                 # Helpers de GitHub y formato del .txt (compartidos por /api)
 │   └── torneo-formatos.js        # Formatos, fixture, repechajes y siembra de playoffs
 ├── torneos/                      # Sorteos de torneos en curso (JSON, creados por la app)
 │   └── index.json                # Indice de torneos sorteados, para que el sitio los vea
+├── bowling/
+│   └── lineas.txt                # Torneos de bowling, un renglon por jugador
 ├── app/                          # App de carga (PWA, se instala en el celular)
 │   ├── index.html                # Interfaz de carga
 │   ├── app.js                    # Logica de la app
+│   ├── bowling.js                # Pantalla de carga del bowling
 │   ├── torneo.js                 # Modo Torneo (sorteo, fixture, tabla y playoffs)
 │   ├── manifest.json             # Manifest de la PWA
 │   └── sw.js                     # Service worker (cache del shell)
@@ -211,6 +263,7 @@ torneoTejoResistencia/
 │   └── playoffs.css              # Estilos Playoffs
 ├── js/
 │   ├── index.js                  # Logica de la pagina de inicio
+│   ├── bowling.js                # Paginas del bowling
 │   ├── cumpleanos.js             # Lista de cumpleaños: la seccion del inicio y cumpleanos.html
 │   ├── menu.js                   # Menu de navegacion
 │   ├── playerSelection.js        # Componente de seleccion de jugadores
@@ -377,6 +430,9 @@ Al editar se conservan el `torneo` y la `fase` originales, asi tambien se pueden
 | `GET` | `/api/jornada` | Lista las jornadas abiertas de la Nations League |
 | `PUT` | `/api/jornada` | Abre o actualiza una jornada (`fecha` + `jugadores`) |
 | `DELETE` | `/api/jornada` | Cierra la jornada de esa `fecha` |
+| `GET` | `/api/bowling?deporte=bowling` | Lista las lineas de bowling |
+| `PUT` | `/api/bowling?deporte=bowling` | Carga o corrige las lineas de un torneo, todas en un commit |
+| `DELETE` | `/api/bowling?deporte=bowling` | Borra un torneo (`torneo` + `cantidad` de lineas) |
 | `GET` | `/api/visitas` | Devuelve las visitas del mes: IPs distintas que entraron desde el 1° (hora argentina) |
 | `POST` | `/api/visitas` | Anota la IP del que entra (cada una cuenta una sola vez en el mes) y devuelve las visitas del mes. Lo llama el menu en cada pagina |
 

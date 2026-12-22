@@ -1858,6 +1858,7 @@ if (randomSelectBtn) {
 
 // Asegurarse de renderizar la selección inicial y mostrar el formato al cargar
 document.addEventListener('DOMContentLoaded', async () => {
+    if (DEPORTE.tipo === 'lineas') return; // el bowling tiene lo suyo: js/bowling.js
     // Primero cargar los jugadores desde el archivo
     await cargarJugadoresDesdeArchivo();
     await cargarHistorialCompleto();

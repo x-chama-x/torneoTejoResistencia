@@ -19,6 +19,7 @@
 const sorteosPorTorneo = {};
 
 document.addEventListener('DOMContentLoaded', async () => {
+    if (DEPORTE.tipo === 'lineas') return; // el bowling tiene lo suyo: js/bowling.js
     try {
         const texto = await fetch(DEPORTE.archivoPartidos, { cache: 'no-store' }).then(r => r.text());
 

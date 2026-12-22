@@ -6,12 +6,16 @@
     <title data-dtexto="{nombreLargo} - Resistencia de Jugones">Tejo Hockey - Resistencia de Jugones</title>
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/bowling.css">
 </head>
 <body>
     <div class="container">
         <h1><img src="img/favicon.png" alt="logo" style="width: 1em; height: 1em; vertical-align: middle; margin-right: 5px;"> <span data-dtexto="{nombreLargo} - Resistencia de Jugones">Tejo Hockey - Resistencia de Jugones</span></h1>
 
-        <div class="index-layout">
+        <!-- Bowling: lo arma js/bowling.js (y se trae los cumpleaños de abajo) -->
+        <div id="bowling-inicio" data-solo="bowling" style="display: none;"></div>
+
+        <div class="index-layout" data-solo="tejo metegol">
             <div class="home-container">
                 <!-- Ranking de Jugadores -->
             <div id="ranking-col">
@@ -170,5 +174,7 @@
     <script src="js/cumpleanos.js"></script>
     <script src="js/nationsLeagueCalculator.js"></script>
     <script src="js/index.js"></script>
+    <script src="lib/bowling.js"></script>
+    <script src="js/bowling.js"></script>
 </body>
 </html>

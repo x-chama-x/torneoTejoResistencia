@@ -1,7 +1,7 @@
 // =====================================================
 // DEPORTES: una configuración por deporte
 // =====================================================
-// El sitio sirve para más de un deporte (por ahora tejo y metegol),
+// El sitio sirve para más de un deporte (tejo, metegol y bowling),
 // con las mismas páginas, los mismos jugadores y los mismos escudos.
 // Lo que cambia de un deporte a otro está todo acá: el archivo de
 // partidos, a cuántos goles se gana, los textos y los títulos.
@@ -9,6 +9,13 @@
 // Cuál se muestra lo decide el parámetro ?deporte= de la URL:
 //   index.html                  -> tejo (default, los links viejos siguen igual)
 //   index.html?deporte=metegol  -> metegol
+//   index.html?deporte=bowling  -> bowling
+//
+// `tipo` separa dos mundos: 'duelo' (partidos de a dos: tejo y metegol) y
+// 'lineas' (cada uno hace su puntaje: bowling). Los scripts de los duelos
+// no corren en un deporte de 'lineas'; el bowling tiene los suyos
+// (lib/bowling.js, js/bowling.js y app/bowling.js).
+//
 // Para que el parámetro no se pierda al navegar, los links internos se
 // arman con urlDeporte('pagina.html') (el menú ya lo hace).
 //
@@ -30,6 +37,7 @@
 const DEPORTES = {
     tejo: {
         id: 'tejo',
+        tipo: 'duelo',
         nombre: 'Tejo',                    // menú, app
         nombreLargo: 'Tejo Hockey',        // título del inicio
         nombreFifa: 'Air Hockey',          // "Ranking FIFA Air Hockey", títulos de páginas
@@ -85,6 +93,7 @@ const DEPORTES = {
 
     metegol: {
         id: 'metegol',
+        tipo: 'duelo',
         nombre: 'Metegol',
         nombreLargo: 'Metegol',
         nombreFifa: 'Metegol',
@@ -131,6 +140,29 @@ const DEPORTES = {
         compartirJugadoresCon: 'tejo',
 
         prefijoStorage: 'metegol'
+    },
+
+    // Cada salida es un torneo de una sola línea: juegan todos, cada uno
+    // hace su puntaje y gana el más alto (si empatan, son todos campeones).
+    // No hay partidos de a dos, así que no usa nada de goles, fases ni liga.
+    bowling: {
+        id: 'bowling',
+        tipo: 'lineas',
+        nombre: 'Bowling',
+        nombreLargo: 'Bowling',
+        nombreFifa: 'Bowling',
+        icono: 'img/bowling.png',
+        sufijoTorneo: 'torneo de bowling',
+        descripcion: 'Bowling: una línea de 10 cuadros por jugador.',
+        maxJugadores: 8,
+        permiteEmpate: false,
+        modalidades: [],
+        archivoPartidos: 'bowling/lineas.txt',
+        rankingBase: {},
+        torneoIncluidoEnBase: null,
+        desempatePorRanking: false,
+        compartirJugadoresCon: 'tejo',
+        prefijoStorage: 'bowling'
     }
 };
 

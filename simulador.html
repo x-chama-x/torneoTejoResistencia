@@ -7,11 +7,16 @@
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/copa_ida_vuelta.css">
+    <link rel="stylesheet" href="css/bowling.css">
 </head>
 <body>
     <div class="container">
         <h1><img src="img/favicon.png" alt="logo" style="width: 1em; height: 1em; vertical-align: middle; margin-right: 5px;"> <span data-dtexto="Simulador de Torneo {nombreFifa}">Simulador de Torneo Air Hockey</span></h1>
 
+        <!-- Bowling: el simulador de líneas, lo arma js/bowling.js -->
+        <div id="bowling-simulador" data-solo="bowling" style="display: none;"></div>
+
+        <div data-solo="tejo metegol">
         <div class="controls">
             <label for="numPlayers" style="align-self:center; font-weight:600; color:#e0e0e0; margin-right:6px;">Formato:</label>
             <select id="numPlayers" aria-label="Formato de torneo">
@@ -42,6 +47,7 @@
         <div id="gruposManualContainer" style="display:none; margin-top:15px;"></div>
 
         <div id="resultado"></div>
+        </div>
     </div>
 
     <script src="js/deportes.js"></script>
@@ -54,5 +60,7 @@
     <script src="js/copa_campeones.js"></script>
     <script src="lib/torneo-formatos.js"></script>
     <script src="js/simulador.js"></script>
+    <script src="lib/bowling.js"></script>
+    <script src="js/bowling.js"></script>
 </body>
 </html>

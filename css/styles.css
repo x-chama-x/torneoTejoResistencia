@@ -1015,6 +1015,13 @@ select:hover {
     font-weight: 600;
 }
 
+/* Con más de dos deportes hay varios links: la línea va solo en el primero */
+.sidebar a.cambiar-deporte + a.cambiar-deporte {
+    margin-top: 0;
+    padding-top: 6px;
+    border-top: none;
+}
+
 .sidebar a.cambiar-deporte:hover {
     color: #ffffff;
 }
