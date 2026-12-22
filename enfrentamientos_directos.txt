@@ -127,3 +127,4 @@ Kovic,Facu,G,7-5,Amistoso,22/12/2026,Amistoso
 Chama,Santi,G,7-2,Amistoso,22/12/2026,Amistoso
 Facu,Mateo,G,7-4,Amistoso,22/12/2026,Amistoso
 Chama,Kovic,G,7-5,Amistoso,22/12/2026,Amistoso
+Marco,Santi,G,7-1,Amistoso,22/12/2026,Amistoso
