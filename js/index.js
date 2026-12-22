@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    if (DEPORTE.tipo === 'lineas') return; // el bowling tiene lo suyo: js/bowling.js
     Promise.all([
         fetch(DEPORTE.archivoPartidos).then(r => r.text())
     ]).then(([matchesData]) => {

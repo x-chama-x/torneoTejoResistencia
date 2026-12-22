@@ -10,16 +10,19 @@
 // reintentarlo cuando vuelva la señal.
 // =====================================================
 
-const CACHE = 'tejo-cargar-v6';
+const CACHE = 'tejo-cargar-v7';
 const SHELL = [
     './',
     './index.html',
     './app.js',
     './torneo.js',
     './jornada.js',
+    './bowling.js',
     '../js/deportes.js',
+    '../js/rankingCalculator.js',
     '../js/historial_torneos.js',
     '../lib/torneo-formatos.js',
+    '../lib/bowling.js',
     './manifest.json',
     './icon-192.png',
     './icon-512.png'
@@ -100,7 +103,7 @@ self.addEventListener('fetch', (event) => {
     const url = new URL(event.request.url);
 
     // El endpoint de carga y los archivos de partidos (uno por deporte:
-    // enfrentamientos_directos.txt, metegol/partidos.txt) siempre van a la red.
+    // enfrentamientos_directos.txt, metegol/partidos.txt, bowling/lineas.txt) siempre van a la red.
     if (url.pathname.startsWith('/api/') || url.pathname.endsWith('.txt')) {
         return;
     }

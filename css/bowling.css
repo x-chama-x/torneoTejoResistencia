@@ -1,0 +1,122 @@
+/* =====================================================
+   BOWLING (solo se ve con ?deporte=bowling)
+   ===================================================== */
+
+.bowling-grilla {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+.bowling-grilla > section { min-width: 0; }
+@media (max-width: 1199px) {
+    .bowling-grilla { grid-template-columns: 1fr; }
+}
+
+.bowling-grilla h2, #bowling-torneo h2, #bowling-simulador h2 {
+    text-align: center;
+    margin-bottom: 0.8rem;
+}
+#bowling-torneo h2, #bowling-simulador h2 { margin-top: 2rem; }
+#bowling-cumples h2 { margin-top: 0 !important; }
+
+.bowling-nota, .bowling-vacio {
+    color: #8b949e;
+    text-align: center;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin: 0.6rem 0;
+}
+.bowling-vacio { font-style: italic; }
+
+/* Una sola tabla en una página ancha: angosta y centrada */
+.bowling-angosto { max-width: 720px; margin: 0 auto; }
+
+/* La letra se mide contra el contenedor, como .densa en styles.css. Va con
+   dos clases para ganarle a las reglas de celular de .ranking-table. */
+.ranking-table.bowling-tabla { --escudo-tam: 1.8em; }
+.ranking-table.bowling-tabla th,
+.ranking-table.bowling-tabla td {
+    font-size: 0.95rem;
+    padding: 6px 3px;
+}
+@supports (width: 1cqw) {
+    .ranking-table.bowling-tabla th,
+    .ranking-table.bowling-tabla td { font-size: clamp(11px, 4.2cqw, 1.2rem); }
+}
+.ranking-table.bowling-tabla.con-puesto td:first-child { white-space: nowrap; }
+
+/* Varios campeones (o récords compartidos) en la misma celda */
+.bowling-varios {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.bowling-campeon {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0 0.4em;
+    font-size: 1.3rem;
+    margin: 0 0 1.2rem;
+}
+.bowling-campeon span:last-child { color: #8b949e; font-size: 1rem; }
+
+/* --- Planillas: como la pantalla del bowling --- */
+.planillas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+    gap: 1rem;
+}
+.planilla {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+    padding: 12px;
+}
+.planilla-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+.planilla-cuadros {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+}
+.planilla-cuadro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 1px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+}
+.planilla-numero { color: #8b949e; font-size: 0.68rem; }
+.planilla-tiros { font-weight: 700; font-size: 0.92rem; white-space: nowrap; min-height: 1.3em; }
+.planilla-suma { color: #8b949e; font-size: 0.85rem; min-height: 1.2em; }
+.planilla-cuadro.es-strike { border-color: #2ea043; }
+.planilla-cuadro.es-strike .planilla-tiros { color: #3fb950; }
+.planilla-cuadro.es-spare { border-color: #388bfd; }
+.planilla-cuadro.es-spare .planilla-tiros { color: #79c0ff; }
+/* En celular, dos filas de 5 cuadros */
+@media (max-width: 560px) {
+    .planilla-cuadros { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* --- Simulador --- */
+.bowling-elegir {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 1rem 0 1.5rem;
+}
+#bowling-simulador button:disabled { opacity: 0.5; cursor: not-allowed; }

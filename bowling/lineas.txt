@@ -1,0 +1,12 @@
+# ============================================
+# HISTORIAL DE LINEAS - BOWLING
+# ============================================
+# Un renglon por jugador y por torneo:
+# torneo,fecha,jugador,cuadros
+#
+# "cuadros" son los 10 cuadros separados por un espacio, como en la
+# pantalla del bowling: X = strike, / = spare, - = cero pinos.
+# El ultimo cuadro puede tener 3 tiros (ej. X81, 9/X).
+# El puntaje NO se guarda: lo calcula lib/bowling.js.
+# Se carga desde la app (/app/?deporte=bowling).
+# ============================================

@@ -281,6 +281,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('fecha').value = hoyISO();
     renderCambioDeporte();
 
+    // El bowling no tiene partidos de a dos: usa su propia pantalla
+    if (DEPORTE.tipo === 'lineas') {
+        registrarServiceWorker();
+        await iniciarBowling(); // app/bowling.js
+        return;
+    }
+
     estado.tanda = leerStorage(STORAGE_TANDA, []);
     // Los que quedaron a medio subir vuelven a "pendiente" al reabrir la app
     estado.tanda.forEach(p => { if (p.estado === 'subiendo') p.estado = 'pendiente'; });
@@ -303,17 +310,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     registrarServiceWorker();
 });
 
-// Título de la pestaña y link para pasar al otro deporte (arriba a la derecha).
+// Título de la pestaña y links para pasar a los otros deportes (arriba a la
+// derecha, uno por cada uno).
 function renderCambioDeporte() {
-    document.title = `${DEPORTE.nombre} - Cargar Partidos`;
+    document.title = `${DEPORTE.nombre} - Cargar ${DEPORTE.tipo === 'lineas' ? 'Torneos' : 'Partidos'}`;
     actualizarSubtitulo();
-    const link = document.getElementById('cambiar-deporte');
-    if (!link) return;
-    const otro = Object.values(DEPORTES).find(d => d.id !== DEPORTE.id);
-    if (!otro) { link.remove(); return; }
-    link.href = urlDeporte('./', otro.id);
-    link.textContent = `⇄ ${otro.nombre}`;
-    link.title = `Cargar partidos de ${otro.nombre}`;
+    const cont = document.getElementById('cambiar-deporte');
+    if (!cont) return;
+    cont.innerHTML = Object.values(DEPORTES)
+        .filter(d => d.id !== DEPORTE.id)
+        .map(d => `<a class="cambiar-deporte" href="${urlDeporte('./', d.id)}" title="Cargar ${d.nombre}">⇄ ${d.nombre}</a>`)
+        .join('');
 }
 
 function registrarServiceWorker() {

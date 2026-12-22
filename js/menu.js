@@ -1,16 +1,19 @@
 // Menú lateral, igual en todas las páginas. Los links arrastran el
 // ?deporte= de la página actual (urlDeporte, de js/deportes.js), así que
 // navegando dentro del metegol no se vuelve al tejo sin querer. Abajo de
-// todo hay un link para pasar al otro deporte, a la misma página.
+// todo hay un link por cada uno de los otros deportes, a la misma página.
 document.addEventListener('DOMContentLoaded', () => {
     // [archivo, texto, title, deportes donde aparece (null = todos)]
+    // Las que son de partidos de a dos no van en el bowling
+    const duelos = Object.values(DEPORTES).filter(d => d.tipo === 'duelo').map(d => d.id);
     const paginas = [
         ['index.html', 'Inicio', 'Inicio', null],
         ['simulador.html', 'Simulador', 'Simulador', null],
-        ['partido.html', 'Partido 1vs1', 'Simulador de Partido 1vs1', null],
+        ['partido.html', 'Partido 1vs1', 'Simulador de Partido 1vs1', duelos],
         ['torneos.html', 'Torneos', 'Torneos', null],
-        ['copadecampeones.html', 'Copa de Campeones', 'Copa de Campeones', null],
-        ['nationsleague.html', DEPORTE.nombreLiga, DEPORTE.nombreLiga, null],
+        ['estadisticas.html', 'Estadísticas', 'Estadísticas', ['bowling']],
+        ['copadecampeones.html', 'Copa de Campeones', 'Copa de Campeones', duelos],
+        ['nationsleague.html', DEPORTE.nombreLiga, DEPORTE.nombreLiga, duelos],
         ['airhockeygame.html', 'Air Hockey', 'Air Hockey', ['tejo']],
         ['sabermas.html', 'Saber Más', 'Saber Más', null]
     ];
@@ -25,6 +28,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // desde el inicio) se quedan en la misma página.
     const sinMenu = ['cumpleanos.html'];
     const actual = window.location.pathname.split('/').pop() || 'index.html';
+
+    // Una página de duelos abierta en el bowling (o al revés), por un link
+    // escrito a mano: no hay nada que mostrar, se va al inicio de ese deporte
+    if ((DEPORTE.tipo === 'lineas' || actual === 'estadisticas.html') &&
+        paginas.some(([href, , , solo]) => href === actual && solo && !solo.includes(DEPORTE.id))) {
+        window.location.replace(urlDeporte('index.html'));
+        return;
+    }
+
     const cambios = Object.values(DEPORTES)
         .filter(d => d.id !== DEPORTE.id)
         .map(d => {

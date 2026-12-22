@@ -1,7 +1,7 @@
 {
   "name": "Tejo - Cargar Partidos",
   "short_name": "Tejo Cargar",
-  "description": "App personal para cargar partidos de La Resistencia: Tejo Nations League y Metegol (con ?deporte=metegol)",
+  "description": "App personal para cargar partidos de La Resistencia: Tejo Nations League, Metegol (con ?deporte=metegol) y Bowling (con ?deporte=bowling)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

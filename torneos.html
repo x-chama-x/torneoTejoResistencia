@@ -220,6 +220,7 @@
 
 
 </style>
+    <link rel="stylesheet" href="css/bowling.css">
 </head>
 <body>
     <div class="container">
@@ -232,6 +233,10 @@
             <!-- Poblado por JS a partir de enfrentamientos_directos.txt -->
         </div>
 
+        <!-- Bowling: la tabla y las planillas, las arma js/bowling.js -->
+        <div id="bowling-torneo" data-solo="bowling" style="display: none;"></div>
+
+        <div data-solo="tejo metegol">
         <div class="panel playoffs-section" style="margin-bottom: 2rem;">
             <h2>Playoffs</h2>
             <div class="playoff-bracket" id="playoff-bracket">
@@ -304,6 +309,7 @@
                 </div>
             </div>
         </div>
+        </div>
     </div>
 
     <!-- Scripts -->
@@ -318,5 +324,7 @@
     <script src="js/historial_torneos.js"></script>
     <script src="js/pendientes.js"></script>
     <script src="js/torneos.js"></script>
+    <script src="lib/bowling.js"></script>
+    <script src="js/bowling.js"></script>
 </body>
 </html>
