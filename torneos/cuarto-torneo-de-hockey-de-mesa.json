@@ -1,0 +1,22 @@
+{
+  "nombre": "Cuarto torneo de hockey de mesa",
+  "formato": 10,
+  "fecha": "25/12/2026",
+  "grupos": {
+    "A": [
+      "Kovic",
+      "Chama",
+      "Lucas",
+      "Santi",
+      "Mateo"
+    ],
+    "B": [
+      "Rafa",
+      "Facu",
+      "Tomy",
+      "Marco",
+      "Hector"
+    ]
+  },
+  "creado": "2026-12-25T20:04:20.639Z"
+}
