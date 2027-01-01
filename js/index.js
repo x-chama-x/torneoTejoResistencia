@@ -388,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const anioActual = new Date().getFullYear();
             const aniosCerrados = [...new Set(amistosos.map(p => p.anio))]
                 .filter(anio => anio < anioActual)
-                .sort((a, b) => b - a);
+                .sort((a, b) => a - b); // de la mas vieja a la mas nueva, como la tabla de mundiales
 
             aniosCerrados.forEach(anio => {
                 const posiciones = calcularPosicionesNL(amistosos.filter(p => p.anio === anio));
